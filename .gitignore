@@ -1,0 +1,9 @@
+# Video demos (too large for GitHub — host separately)
+*.webm
+
+# CV doc (optional — remove this line to include it)
+# *.docx
+
+# OS files
+.DS_Store
+Thumbs.db
