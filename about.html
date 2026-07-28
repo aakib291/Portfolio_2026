@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Moh Aakib Kachchhi – Software Developer specializing in PHP, Laravel, React, Node.js, AI/ML. Professional experience, skills, and education." />
+  <title>About &amp; Resume | Aakib Kachchhi</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23020814' width='100' height='100' rx='20'/%3E%3Ctext x='50' y='65' font-family='Arial,sans-serif' font-size='42' font-weight='900' fill='%2300d4ff' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient Glow Blobs -->
+  <div class="glow-blob blob-1" aria-hidden="true"></div>
+  <div class="glow-blob blob-2" aria-hidden="true"></div>
+  <div class="glow-blob blob-3" aria-hidden="true"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar scrolled" id="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="Home">
+        <span class="logo-text">AK</span><span class="logo-dot">.</span>
+      </a>
+      <ul class="nav-links" id="navLinks" role="menubar">
+        <li role="none"><a href="index.html"    class="nav-link"        role="menuitem">Home</a></li>
+        <li role="none"><a href="about.html"    class="nav-link active" role="menuitem">About &amp; Resume</a></li>
+        <li role="none"><a href="projects.html" class="nav-link"        role="menuitem">Projects</a></li>
+        <li role="none"><a href="contact.html"  class="nav-link"        role="menuitem">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about section page-section" id="about" aria-labelledby="aboutTitle">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">01 / About</span>
+        <h2 class="section-title" id="aboutTitle">Who I Am</h2>
+      </div>
+
+      <div class="about-content">
+        <!-- Visual column -->
+        <div class="about-visual reveal-left">
+          <div class="avatar-frame" aria-hidden="true">
+            <div class="avatar-glow"></div>
+            <div class="avatar-inner">
+              <div class="avatar-initials">AK</div>
+            </div>
+            <div class="avatar-ring ring-1"></div>
+            <div class="avatar-ring ring-2"></div>
+            <div class="avatar-ring ring-3"></div>
+          </div>
+
+          <div class="about-stats">
+            <div class="stat-card">
+              <span class="stat-num" id="statYears" data-target="4">0</span>
+              <span class="stat-plus">+</span>
+              <span class="stat-label">Years Exp.</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="statProjects" data-target="10">0</span>
+              <span class="stat-plus">+</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="statTech" data-target="20">0</span>
+              <span class="stat-plus">+</span>
+              <span class="stat-label">Technologies</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text column -->
+        <div class="about-text reveal-right">
+          <p class="about-intro" id="aboutIntro">Hi, I'm <span class="highlight">Moh Aakib Kachchhi</span> — a passionate Software Developer based in <span class="highlight">Pune, Maharashtra</span>.</p>
+          <p id="aboutBio1">I specialize in building robust, scalable web applications and AI-powered solutions. With a strong foundation in <span class="highlight">PHP, Laravel</span>, and CodeIgniter on the backend, and <span class="highlight">React, Flutter</span> on the frontend, I deliver end-to-end digital experiences that are both beautiful and performant.</p>
+          <p id="aboutBio2">Currently at <span class="highlight">Amacle Technologies</span>, I build full-stack features with Node.js, MongoDB &amp; React while developing CNN and Transformer-based AI models. I'm driven by the intersection of elegant design and cutting-edge technology.</p>
+
+          <div class="about-details" id="aboutDetails">
+            <div class="detail-item">
+              <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Pune, Maharashtra, India</span>
+            </div>
+            <div class="detail-item">
+              <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:aakibkachchi@gmail.com">aakibkachchi@gmail.com</a>
+            </div>
+            <div class="detail-item">
+              <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>+91 9881302788</span>
+            </div>
+            <div class="detail-item">
+              <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span>MCA – Computer Applications</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section class="experience section" id="experience" aria-labelledby="expTitle">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">02 / Experience</span>
+        <h2 class="section-title" id="expTitle">Work History</h2>
+      </div>
+
+      <div class="timeline" id="timelineContainer">
+        <div class="timeline-progress" id="timelineProgress"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="skills section" id="skills" aria-labelledby="skillsTitle">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">03 / Skills</span>
+        <h2 class="section-title" id="skillsTitle">My Tech Stack</h2>
+      </div>
+
+      <div class="skills-grid" id="skillsContainer"></div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section class="education section" id="education" aria-labelledby="eduTitle">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">04 / Education</span>
+        <h2 class="section-title" id="eduTitle">Academic Journey</h2>
+      </div>
+
+      <div class="education-grid" id="educationContainer"></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <a href="index.html" class="footer-logo" aria-label="Home">
+          <span class="logo-text">AK</span><span class="logo-dot">.</span>
+        </a>
+        <p class="footer-text">Designed &amp; Built by <span class="highlight">Moh Aakib Kachchhi</span> &copy; 2026</p>
+        <nav class="footer-socials" aria-label="Footer social links">
+          <a href="https://www.linkedin.com/in/aakib-kachchhi-644880249/" target="_blank" rel="noopener" class="footer-social-link" id="footerLinkedin">LinkedIn</a>
+          <a href="https://github.com/aakib291" target="_blank" rel="noopener" class="footer-social-link" id="footerGithub">GitHub</a>
+          <a href="mailto:aakibkachchi@gmail.com" class="footer-social-link" id="footerEmail">Email</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

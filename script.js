@@ -207,41 +207,43 @@ const cursorFollower = document.getElementById('cursorFollower');
 let mouseX = -100, mouseY = -100;
 let followerX = -100, followerY = -100;
 
-document.addEventListener('mousemove', e => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  cursor.style.left = mouseX + 'px';
-  cursor.style.top  = mouseY + 'px';
-});
+if (cursor && cursorFollower) {
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top  = mouseY + 'px';
+  });
 
-// Smooth follower via rAF
-function animateFollower() {
-  followerX += (mouseX - followerX) * 0.12;
-  followerY += (mouseY - followerY) * 0.12;
-  cursorFollower.style.left = followerX + 'px';
-  cursorFollower.style.top  = followerY + 'px';
-  requestAnimationFrame(animateFollower);
+  // Smooth follower via rAF
+  const animateFollower = () => {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    cursorFollower.style.left = followerX + 'px';
+    cursorFollower.style.top  = followerY + 'px';
+    requestAnimationFrame(animateFollower);
+  };
+  animateFollower();
+
+  // Detect mouse vs touch input
+  let hasMouseBeenUsed = false;
+  document.addEventListener('mousemove', function detectMouse(e) {
+    if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+    if (!hasMouseBeenUsed) {
+      hasMouseBeenUsed = true;
+      document.body.classList.add('has-mouse');
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchstart', () => {
+    hasMouseBeenUsed = false;
+    document.body.classList.remove('has-mouse');
+  }, { passive: true });
 }
-animateFollower();
-
-// Detect mouse vs touch input
-let hasMouseBeenUsed = false;
-document.addEventListener('mousemove', function detectMouse(e) {
-  // Ignore fake mousemove events fired by touch
-  if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
-  if (!hasMouseBeenUsed) {
-    hasMouseBeenUsed = true;
-    document.body.classList.add('has-mouse');
-  }
-}, { passive: true });
-
-document.addEventListener('touchstart', () => {
-  hasMouseBeenUsed = false;
-  document.body.classList.remove('has-mouse');
-}, { passive: true });
 
 // Cursor hover state
 function initCursorHover() {
+  if (!cursor) return;
   document.querySelectorAll('a, button, .skill-tag, .project-card, .timeline-card').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
@@ -283,6 +285,18 @@ document.querySelectorAll('.nav-link').forEach(link => {
   });
 });
 
+// Close mobile menu on outside click
+document.addEventListener('click', (e) => {
+  if (navLinks && navLinks.classList.contains('open')) {
+    if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  }
+});
+
 // Active nav link on scroll
 const sections = Array.from(document.querySelectorAll('section[id]'));
 window.addEventListener('scroll', () => {
@@ -304,6 +318,7 @@ const typedEl = document.getElementById('typedText');
 let currentRoles = ['Software Developer'];
 
 function typeWriter() {
+  if (!typedEl) return;
   const word = currentRoles[roleIdx];
   if (!deleting) {
     charIdx++;
@@ -325,6 +340,7 @@ function typeWriter() {
 }
 
 function initTypeWriter(rolesArray) {
+  if (!typedEl) return;
   currentRoles = rolesArray;
   setTimeout(typeWriter, 1200);
 }
@@ -332,113 +348,116 @@ function initTypeWriter(rolesArray) {
 
 // ===== PARTICLE CANVAS =====
 const canvas = document.getElementById('heroCanvas');
-const ctx    = canvas.getContext('2d');
+if (canvas) {
+  const ctx    = canvas.getContext('2d');
 
-let W, H;
-function resizeCanvas() {
-  W = canvas.width  = canvas.offsetWidth;
-  H = canvas.height = canvas.offsetHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
+  let W, H;
+  const resizeCanvas = () => {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  };
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
 
-const mouse = { x: W / 2, y: H / 2 };
-document.querySelector('.hero').addEventListener('mousemove', e => {
-  mouse.x = e.clientX;
-  mouse.y = e.clientY;
-}, { passive: true });
-
-class Dot {
-  constructor() { this.init(); }
-  init() {
-    this.x  = Math.random() * W;
-    this.y  = Math.random() * H;
-    this.vx = (Math.random() - 0.5) * 0.4;
-    this.vy = (Math.random() - 0.5) * 0.4;
-    this.r  = Math.random() * 1.8 + 0.4;
-    this.a  = Math.random() * 0.4 + 0.15;
-    this.baseVx = this.vx;
-    this.baseVy = this.vy;
+  const mouse = { x: W / 2, y: H / 2 };
+  const heroEl = document.querySelector('.hero');
+  if (heroEl) {
+    heroEl.addEventListener('mousemove', e => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    }, { passive: true });
   }
-  update() {
-    // Repel from mouse
-    const dx = this.x - mouse.x;
-    const dy = this.y - mouse.y;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-    if (dist < 130) {
-      const force = (130 - dist) / 130;
-      this.vx += (dx / dist) * force * 0.6;
-      this.vy += (dy / dist) * force * 0.6;
+
+  class Dot {
+    constructor() { this.init(); }
+    init() {
+      this.x  = Math.random() * W;
+      this.y  = Math.random() * H;
+      this.vx = (Math.random() - 0.5) * 0.4;
+      this.vy = (Math.random() - 0.5) * 0.4;
+      this.r  = Math.random() * 1.8 + 0.4;
+      this.a  = Math.random() * 0.4 + 0.15;
+      this.baseVx = this.vx;
+      this.baseVy = this.vy;
     }
-    // Dampen toward base velocity
-    this.vx += (this.baseVx - this.vx) * 0.04;
-    this.vy += (this.baseVy - this.vy) * 0.04;
-
-    this.x += this.vx;
-    this.y += this.vy;
-
-    if (this.x < 0) this.x = W;
-    if (this.x > W) this.x = 0;
-    if (this.y < 0) this.y = H;
-    if (this.y > H) this.y = 0;
-  }
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(0,212,255,${this.a})`;
-    ctx.fill();
-  }
-}
-
-const DOT_COUNT = window.innerWidth < 768 ? 50 : 110;
-const dots = Array.from({ length: DOT_COUNT }, () => new Dot());
-
-const MAX_DIST = 130;
-const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
-
-let canvasVisible = true;
-let canvasRAF = null;
-
-function renderCanvas() {
-  if (!canvasVisible) { canvasRAF = null; return; }
-  ctx.clearRect(0, 0, W, H);
-
-  // Draw lines
-  for (let i = 0; i < dots.length; i++) {
-    for (let j = i + 1; j < dots.length; j++) {
-      const dx = dots[i].x - dots[j].x;
-      const dy = dots[i].y - dots[j].y;
-      const dSq = dx * dx + dy * dy;
-      if (dSq < MAX_DIST_SQ) {
-        const alpha = (1 - Math.sqrt(dSq) / MAX_DIST) * 0.18;
-        ctx.beginPath();
-        ctx.moveTo(dots[i].x, dots[i].y);
-        ctx.lineTo(dots[j].x, dots[j].y);
-        ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
-        ctx.lineWidth = 0.6;
-        ctx.stroke();
+    update() {
+      const dx = this.x - mouse.x;
+      const dy = this.y - mouse.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 130) {
+        const force = (130 - dist) / 130;
+        this.vx += (dx / dist) * force * 0.6;
+        this.vy += (dy / dist) * force * 0.6;
       }
+      this.vx += (this.baseVx - this.vx) * 0.04;
+      this.vy += (this.baseVy - this.vy) * 0.04;
+
+      this.x += this.vx;
+      this.y += this.vy;
+
+      if (this.x < 0) this.x = W;
+      if (this.x > W) this.x = 0;
+      if (this.y < 0) this.y = H;
+      if (this.y > H) this.y = 0;
     }
-    dots[i].update();
-    dots[i].draw();
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,212,255,${this.a})`;
+      ctx.fill();
+    }
+  }
+
+  const DOT_COUNT = window.innerWidth < 768 ? 50 : 110;
+  const dots = Array.from({ length: DOT_COUNT }, () => new Dot());
+
+  const MAX_DIST = 130;
+  const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
+
+  let canvasVisible = true;
+  let canvasRAF = null;
+
+  const renderCanvas = () => {
+    if (!canvasVisible) { canvasRAF = null; return; }
+    ctx.clearRect(0, 0, W, H);
+
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const dx = dots[i].x - dots[j].x;
+        const dy = dots[i].y - dots[j].y;
+        const dSq = dx * dx + dy * dy;
+        if (dSq < MAX_DIST_SQ) {
+          const alpha = (1 - Math.sqrt(dSq) / MAX_DIST) * 0.18;
+          ctx.beginPath();
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+      dots[i].update();
+      dots[i].draw();
+    }
+
+    canvasRAF = requestAnimationFrame(renderCanvas);
+  };
+
+  const heroSection = document.getElementById('home');
+  if (heroSection) {
+    const canvasObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        canvasVisible = entry.isIntersecting;
+        if (canvasVisible && !canvasRAF) {
+          canvasRAF = requestAnimationFrame(renderCanvas);
+        }
+      });
+    }, { threshold: 0.05 });
+    canvasObserver.observe(heroSection);
   }
 
   canvasRAF = requestAnimationFrame(renderCanvas);
 }
-
-// Pause canvas when hero is not visible
-const heroSection = document.getElementById('home');
-const canvasObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    canvasVisible = entry.isIntersecting;
-    if (canvasVisible && !canvasRAF) {
-      canvasRAF = requestAnimationFrame(renderCanvas);
-    }
-  });
-}, { threshold: 0.05 });
-canvasObserver.observe(heroSection);
-
-canvasRAF = requestAnimationFrame(renderCanvas);
 
 
 // ===== INTERSECTION OBSERVER — REVEAL =====
@@ -547,11 +566,11 @@ function closeVideoModal() {
   document.body.style.overflow = '';
 }
 
-modalClose.addEventListener('click', closeVideoModal);
-modalBG.addEventListener('click', closeVideoModal);
+if (modalClose) modalClose.addEventListener('click', closeVideoModal);
+if (modalBG) modalBG.addEventListener('click', closeVideoModal);
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeVideoModal();
+  if (e.key === 'Escape' && videoModal && videoModal.classList.contains('active')) closeVideoModal();
 });
 
 // Expose to inline onclick attributes
@@ -563,66 +582,68 @@ window.closeVideoModal = closeVideoModal;
 const contactForm = document.getElementById('contactForm');
 const submitBtn   = document.getElementById('submitBtn');
 
-contactForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
+if (contactForm && submitBtn) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
-  const name    = document.getElementById('formName').value.trim();
-  const email   = document.getElementById('formEmail').value.trim();
-  const message = document.getElementById('formMessage').value.trim();
+    const name    = document.getElementById('formName').value.trim();
+    const email   = document.getElementById('formEmail').value.trim();
+    const message = document.getElementById('formMessage').value.trim();
 
-  if (!name || !email || !message) {
-    showFormFeedback('Please fill in all required fields.', false);
-    return;
-  }
-
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = '<span>Sending…</span>';
-
-  try {
-    const subject = document.getElementById('formSubject').value.trim();
-    const payload = { name, email, subject, message };
-
-    const response = await fetch('https://radiant-sprinkles-9f2b07.netlify.app/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (response.ok) {
-      submitBtn.innerHTML = '<span>Message Sent ✓</span>';
-      submitBtn.style.background = 'linear-gradient(135deg, #00ff88, #00d4ff)';
-      contactForm.reset();
-      showFormFeedback('Thanks! I\'ll get back to you soon.', true);
-    } else {
-      throw new Error('Form submission failed');
+    if (!name || !email || !message) {
+      showFormFeedback('Please fill in all required fields.', false);
+      return;
     }
-  } catch (err) {
-    showFormFeedback('Something went wrong. Please try again or email me directly.', false);
-  } finally {
-    setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.style.background = '';
-      submitBtn.innerHTML = `
-        <span>Send Message</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <line x1="22" y1="2" x2="11" y2="13"/>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-        </svg>`;
-    }, 3500);
-  }
-});
 
-function showFormFeedback(msg, success) {
-  const existing = contactForm.querySelector('.form-feedback');
-  if (existing) existing.remove();
-  const el = document.createElement('p');
-  el.className = 'form-feedback';
-  el.textContent = msg;
-  el.style.cssText = `
-    color: ${success ? 'var(--neon-green)' : 'var(--neon-pink)'};
-    font-size: 0.82rem; margin-top: -0.5rem;`;
-  contactForm.insertBefore(el, submitBtn);
-  setTimeout(() => el.remove(), 4000);
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>Sending…</span>';
+
+    try {
+      const subject = document.getElementById('formSubject').value.trim();
+      const payload = { name, email, subject, message };
+
+      const response = await fetch('https://radiant-sprinkles-9f2b07.netlify.app/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        submitBtn.innerHTML = '<span>Message Sent ✓</span>';
+        submitBtn.style.background = 'linear-gradient(135deg, #00ff88, #00d4ff)';
+        contactForm.reset();
+        showFormFeedback('Thanks! I\'ll get back to you soon.', true);
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (err) {
+      showFormFeedback('Something went wrong. Please try again or email me directly.', false);
+    } finally {
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.style.background = '';
+        submitBtn.innerHTML = `
+          <span>Send Message</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>`;
+      }, 3500);
+    }
+  });
+
+  function showFormFeedback(msg, success) {
+    const existing = contactForm.querySelector('.form-feedback');
+    if (existing) existing.remove();
+    const el = document.createElement('p');
+    el.className = 'form-feedback';
+    el.textContent = msg;
+    el.style.cssText = `
+      color: ${success ? 'var(--neon-green)' : 'var(--neon-pink)'};
+      font-size: 0.82rem; margin-top: -0.5rem;`;
+    contactForm.insertBefore(el, submitBtn);
+    setTimeout(() => el.remove(), 4000);
+  }
 }
 
 

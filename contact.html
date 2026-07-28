@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Moh Aakib Kachchhi – Software Developer. Hire full stack developer for web, PHP, Laravel, Node.js, and mobile projects." />
+  <title>Contact | Aakib Kachchhi</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23020814' width='100' height='100' rx='20'/%3E%3Ctext x='50' y='65' font-family='Arial,sans-serif' font-size='42' font-weight='900' fill='%2300d4ff' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient Glow Blobs -->
+  <div class="glow-blob blob-1" aria-hidden="true"></div>
+  <div class="glow-blob blob-2" aria-hidden="true"></div>
+  <div class="glow-blob blob-3" aria-hidden="true"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar scrolled" id="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="Home">
+        <span class="logo-text">AK</span><span class="logo-dot">.</span>
+      </a>
+      <ul class="nav-links" id="navLinks" role="menubar">
+        <li role="none"><a href="index.html"    class="nav-link"        role="menuitem">Home</a></li>
+        <li role="none"><a href="about.html"    class="nav-link"        role="menuitem">About &amp; Resume</a></li>
+        <li role="none"><a href="projects.html" class="nav-link"        role="menuitem">Projects</a></li>
+        <li role="none"><a href="contact.html"  class="nav-link active" role="menuitem">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact section page-section" id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">01 / Contact</span>
+        <h2 class="section-title" id="contactTitle">Let's Connect</h2>
+      </div>
+
+      <div class="contact-content">
+        <div class="contact-info reveal-left">
+          <p class="contact-tagline">Have a project in mind or want to discuss opportunities? I'm always open to new challenges!</p>
+
+          <div class="contact-links">
+            <a href="mailto:aakibkachchi@gmail.com" class="contact-link" id="contactEmail">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <span class="contact-label">Email</span>
+                <span class="contact-value">aakibkachchi@gmail.com</span>
+              </div>
+            </a>
+            <a href="tel:+919881302788" class="contact-link" id="contactPhone">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <span class="contact-label">Phone</span>
+                <span class="contact-value">+91 9881302788</span>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/aakib-kachchhi-644880249/" target="_blank" rel="noopener" class="contact-link" id="contactLinkedIn">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0a66c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              <div>
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-value">aakib-kachchhi</span>
+              </div>
+            </a>
+            <a href="https://github.com/aakib291" target="_blank" rel="noopener" class="contact-link" id="contactGithub">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </div>
+              <div>
+                <span class="contact-label">GitHub</span>
+                <span class="contact-value">github.com/aakib291</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal-right" id="contactForm" name="contact" method="POST" data-netlify="true" novalidate>
+          <input type="hidden" name="form-name" value="contact" />
+          <div class="form-group">
+            <input type="text" id="formName" name="name" placeholder=" " autocomplete="name" required />
+            <label for="formName">Your Name</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="formEmail" name="email" placeholder=" " autocomplete="email" required />
+            <label for="formEmail">Your Email</label>
+          </div>
+          <div class="form-group">
+            <input type="text" id="formSubject" name="subject" placeholder=" " />
+            <label for="formSubject">Subject</label>
+          </div>
+          <div class="form-group">
+            <textarea id="formMessage" name="message" placeholder=" " rows="5" required></textarea>
+            <label for="formMessage">Your Message</label>
+          </div>
+          <button type="submit" class="btn btn-primary full-width" id="submitBtn">
+            <span>Send Message</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <a href="index.html" class="footer-logo" aria-label="Home">
+          <span class="logo-text">AK</span><span class="logo-dot">.</span>
+        </a>
+        <p class="footer-text">Designed &amp; Built by <span class="highlight">Moh Aakib Kachchhi</span> &copy; 2026</p>
+        <nav class="footer-socials" aria-label="Footer social links">
+          <a href="https://www.linkedin.com/in/aakib-kachchhi-644880249/" target="_blank" rel="noopener" class="footer-social-link" id="footerLinkedin">LinkedIn</a>
+          <a href="https://github.com/aakib291" target="_blank" rel="noopener" class="footer-social-link" id="footerGithub">GitHub</a>
+          <a href="mailto:aakibkachchi@gmail.com" class="footer-social-link" id="footerEmail">Email</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Projects by Moh Aakib Kachchhi – Software Developer specializing in PHP, Laravel, React, Node.js, AI/ML. Featured web applications and AI-powered solutions." />
+  <title>Projects | Aakib Kachchhi</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23020814' width='100' height='100' rx='20'/%3E%3Ctext x='50' y='65' font-family='Arial,sans-serif' font-size='42' font-weight='900' fill='%2300d4ff' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient Glow Blobs -->
+  <div class="glow-blob blob-1" aria-hidden="true"></div>
+  <div class="glow-blob blob-2" aria-hidden="true"></div>
+  <div class="glow-blob blob-3" aria-hidden="true"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar scrolled" id="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="Home">
+        <span class="logo-text">AK</span><span class="logo-dot">.</span>
+      </a>
+      <ul class="nav-links" id="navLinks" role="menubar">
+        <li role="none"><a href="index.html"    class="nav-link"        role="menuitem">Home</a></li>
+        <li role="none"><a href="about.html"    class="nav-link"        role="menuitem">About &amp; Resume</a></li>
+        <li role="none"><a href="projects.html" class="nav-link active" role="menuitem">Projects</a></li>
+        <li role="none"><a href="contact.html"  class="nav-link"        role="menuitem">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="projects section page-section" id="projects" aria-labelledby="projectsTitle">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">01 / Projects</span>
+        <h2 class="section-title" id="projectsTitle">Featured Work</h2>
+      </div>
+
+      <div class="projects-grid" id="projectsContainer"></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <a href="index.html" class="footer-logo" aria-label="Home">
+          <span class="logo-text">AK</span><span class="logo-dot">.</span>
+        </a>
+        <p class="footer-text">Designed &amp; Built by <span class="highlight">Moh Aakib Kachchhi</span> &copy; 2026</p>
+        <nav class="footer-socials" aria-label="Footer social links">
+          <a href="https://www.linkedin.com/in/aakib-kachchhi-644880249/" target="_blank" rel="noopener" class="footer-social-link" id="footerLinkedin">LinkedIn</a>
+          <a href="https://github.com/aakib291" target="_blank" rel="noopener" class="footer-social-link" id="footerGithub">GitHub</a>
+          <a href="mailto:aakibkachchi@gmail.com" class="footer-social-link" id="footerEmail">Email</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== VIDEO MODAL ===== -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="modal-title" id="modalTitle">Project Demo</h3>
+      <video id="modalVideo" controls preload="none">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
