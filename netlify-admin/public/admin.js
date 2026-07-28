@@ -44,6 +44,10 @@ document.querySelectorAll('.nav-links a').forEach(link => {
         const target = link.getAttribute('data-target');
         document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
         document.getElementById(target).classList.add('active');
+        
+        if (target === 'messages') {
+            loadMessages();
+        }
     });
 });
 
@@ -413,3 +417,90 @@ document.getElementById('import-file').addEventListener('change', (e) => {
     reader.readAsText(file);
     e.target.value = ''; // Reset input
 });
+
+// ===== Netlify Submissions Handler =====
+window.loadMessages = async function() {
+    const container = document.getElementById('messages-container');
+    if (!container) return;
+    
+    container.innerHTML = '<p style="color:var(--text-muted)">Loading messages...</p>';
+    
+    try {
+        const response = await fetch('https://radiant-sprinkles-9f2b07.netlify.app/api/submissions');
+        if (!response.ok) {
+            const errData = await response.json();
+            throw new Error(errData.error || `Server responded with ${response.status}`);
+        }
+        
+        const submissions = await response.json();
+        
+        if (!submissions || submissions.length === 0) {
+            container.innerHTML = '<p style="color:var(--text-muted)">No messages received yet.</p>';
+            return;
+        }
+        
+        container.innerHTML = submissions.map(sub => {
+            const date = new Date(sub.created_at).toLocaleString();
+            return `
+                <div class="item-card" id="msg-card-${sub.id}">
+                    <div class="item-card-header">
+                        <h4>From: ${escapeHTML(sub.data.name)}</h4>
+                        <div class="item-card-actions">
+                            <a href="mailto:${escapeHTML(sub.data.email)}" class="btn btn-primary" style="text-decoration:none; font-size:12px;">Reply</a>
+                            <button type="button" class="btn btn-danger" onclick="deleteMessage('${sub.id}')">Delete</button>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 10px; font-size: 14px; display: flex; flex-direction: column; gap: 4px;">
+                        <div><strong style="color:var(--primary-color)">Email:</strong> ${escapeHTML(sub.data.email)}</div>
+                        <div><strong style="color:var(--primary-color)">Subject:</strong> ${escapeHTML(sub.data.subject || '(No Subject)')}</div>
+                        <div><strong style="color:var(--primary-color)">Date:</strong> ${date}</div>
+                    </div>
+                    <div style="background:var(--bg-color); padding:15px; border-radius:6px; border:1px solid var(--border-color); white-space:pre-wrap; margin-top:10px;">${escapeHTML(sub.data.message)}</div>
+                </div>
+            `;
+        }).join('');
+        
+    } catch (error) {
+        console.error('Error fetching submissions:', error);
+        container.innerHTML = `
+            <div style="background: rgba(255,51,102,0.1); border: 1px solid var(--danger-color); padding: 20px; border-radius: 8px; color: var(--danger-color);">
+                <h4 style="margin-bottom:8px;">Failed to Load Messages</h4>
+                <p style="font-size:14px; line-height:1.5;">${error.message}</p>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:10px;">Ensure you have set the <code style="background:var(--surface-color); padding:2px 6px; border-radius:4px; color:#fff;">NETLIFY_AUTH_TOKEN</code> environment variable in your Netlify site settings dashboard.</p>
+            </div>
+        `;
+    }
+};
+
+window.deleteMessage = async function(id) {
+    if (!confirm('Are you sure you want to delete this message?')) return;
+    
+    try {
+        const response = await fetch(`https://radiant-sprinkles-9f2b07.netlify.app/api/submissions?id=${id}`, {
+            method: 'DELETE'
+        });
+        
+        if (!response.ok) {
+            throw new Error('Failed to delete submission');
+        }
+        
+        const card = document.getElementById(`msg-card-${id}`);
+        if (card) card.remove();
+        showToast('Message deleted successfully', 'success');
+        
+        // If container is empty now, show empty state
+        const container = document.getElementById('messages-container');
+        if (container && container.querySelectorAll('.item-card').length === 0) {
+            container.innerHTML = '<p style="color:var(--text-muted)">No messages received yet.</p>';
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+};
+
+function escapeHTML(str) {
+    if (!str) return '';
+    return str.replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+    );
+}

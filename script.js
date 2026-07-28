@@ -19,19 +19,19 @@ function renderAbout(data) {
   if (details) {
     details.innerHTML = `
       <div class="detail-item">
-        <span class="detail-icon">📍</span>
+        <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span>${data.about.location}</span>
       </div>
       <div class="detail-item">
-        <span class="detail-icon">📧</span>
+        <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         <a href="mailto:${data.about.email}">${data.about.email}</a>
       </div>
       <div class="detail-item">
-        <span class="detail-icon">📱</span>
+        <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>${data.about.phone}</span>
       </div>
       <div class="detail-item">
-        <span class="detail-icon">🎓</span>
+        <svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
         <span>${data.about.degree}</span>
       </div>
     `;
@@ -192,6 +192,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   initObservers();
   initTilt();
   initCursorHover();
+  initTimelineProgress();
+  initBackToTop();
 
   // Initialize Typewriter since it needs data.roles
   const roles = data.roles && data.roles.length ? data.roles : ['Software Developer'];
@@ -221,6 +223,22 @@ function animateFollower() {
   requestAnimationFrame(animateFollower);
 }
 animateFollower();
+
+// Detect mouse vs touch input
+let hasMouseBeenUsed = false;
+document.addEventListener('mousemove', function detectMouse(e) {
+  // Ignore fake mousemove events fired by touch
+  if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+  if (!hasMouseBeenUsed) {
+    hasMouseBeenUsed = true;
+    document.body.classList.add('has-mouse');
+  }
+}, { passive: true });
+
+document.addEventListener('touchstart', () => {
+  hasMouseBeenUsed = false;
+  document.body.classList.remove('has-mouse');
+}, { passive: true });
 
 // Cursor hover state
 function initCursorHover() {
@@ -378,7 +396,11 @@ const dots = Array.from({ length: DOT_COUNT }, () => new Dot());
 const MAX_DIST = 130;
 const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
 
+let canvasVisible = true;
+let canvasRAF = null;
+
 function renderCanvas() {
+  if (!canvasVisible) { canvasRAF = null; return; }
   ctx.clearRect(0, 0, W, H);
 
   // Draw lines
@@ -401,9 +423,22 @@ function renderCanvas() {
     dots[i].draw();
   }
 
-  requestAnimationFrame(renderCanvas);
+  canvasRAF = requestAnimationFrame(renderCanvas);
 }
-renderCanvas();
+
+// Pause canvas when hero is not visible
+const heroSection = document.getElementById('home');
+const canvasObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    canvasVisible = entry.isIntersecting;
+    if (canvasVisible && !canvasRAF) {
+      canvasRAF = requestAnimationFrame(renderCanvas);
+    }
+  });
+}, { threshold: 0.05 });
+canvasObserver.observe(heroSection);
+
+canvasRAF = requestAnimationFrame(renderCanvas);
 
 
 // ===== INTERSECTION OBSERVER — REVEAL =====
@@ -446,6 +481,49 @@ function initObservers() {
 }
 
 
+// ===== TIMELINE SCROLL PROGRESS =====
+function initTimelineProgress() {
+  const timeline = document.getElementById('timelineContainer');
+  const progress = document.getElementById('timelineProgress');
+  if (!timeline || !progress) return;
+
+  function updateProgress() {
+    const rect = timeline.getBoundingClientRect();
+    const windowH = window.innerHeight;
+    const timelineTop = rect.top;
+    const timelineHeight = rect.height;
+
+    if (timelineTop > windowH) {
+      progress.style.height = '0px';
+      return;
+    }
+
+    const scrolled = windowH - timelineTop;
+    const totalScrollable = timelineHeight + windowH;
+    const pct = Math.min(Math.max(scrolled / totalScrollable, 0), 1);
+    progress.style.height = (pct * timelineHeight) + 'px';
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+}
+
+
+// ===== BACK TO TOP =====
+function initBackToTop() {
+  const btn = document.getElementById('backToTop');
+  if (!btn) return;
+
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 500);
+  }, { passive: true });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+
 // ===== VIDEO MODAL =====
 const videoModal  = document.getElementById('videoModal');
 const modalVideo  = document.getElementById('modalVideo');
@@ -485,7 +563,7 @@ window.closeVideoModal = closeVideoModal;
 const contactForm = document.getElementById('contactForm');
 const submitBtn   = document.getElementById('submitBtn');
 
-contactForm.addEventListener('submit', e => {
+contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const name    = document.getElementById('formName').value.trim();
@@ -497,15 +575,30 @@ contactForm.addEventListener('submit', e => {
     return;
   }
 
-  // Simulate send (replace with real backend/EmailJS as needed)
   submitBtn.disabled = true;
   submitBtn.innerHTML = '<span>Sending…</span>';
 
-  setTimeout(() => {
-    submitBtn.innerHTML = '<span>Message Sent ✓</span>';
-    submitBtn.style.background = 'linear-gradient(135deg, #00ff88, #00d4ff)';
-    contactForm.reset();
+  try {
+    const subject = document.getElementById('formSubject').value.trim();
+    const payload = { name, email, subject, message };
 
+    const response = await fetch('https://radiant-sprinkles-9f2b07.netlify.app/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (response.ok) {
+      submitBtn.innerHTML = '<span>Message Sent ✓</span>';
+      submitBtn.style.background = 'linear-gradient(135deg, #00ff88, #00d4ff)';
+      contactForm.reset();
+      showFormFeedback('Thanks! I\'ll get back to you soon.', true);
+    } else {
+      throw new Error('Form submission failed');
+    }
+  } catch (err) {
+    showFormFeedback('Something went wrong. Please try again or email me directly.', false);
+  } finally {
     setTimeout(() => {
       submitBtn.disabled = false;
       submitBtn.style.background = '';
@@ -516,7 +609,7 @@ contactForm.addEventListener('submit', e => {
           <polygon points="22 2 15 22 11 13 2 9 22 2"/>
         </svg>`;
     }, 3500);
-  }, 1400);
+  }
 });
 
 function showFormFeedback(msg, success) {
