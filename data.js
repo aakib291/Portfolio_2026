@@ -7,6 +7,7 @@
 'use strict';
 
 const STORAGE_KEY = 'portfolio_data';
+const API_BASE_URL = 'https://radiant-sprinkles-9f2b07.netlify.app/api';
 
 const DEFAULT_DATA = {
   about: {
@@ -217,26 +218,34 @@ const DEFAULT_DATA = {
 
 // ===== DATA API =====
 const PortfolioData = {
-  /** Get merged data (defaults + localStorage overrides) */
-  load() {
+  /** Get merged data (defaults + API overrides) */
+  async load() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        // Deep merge: saved overrides defaults
-        return this._deepMerge(structuredClone(DEFAULT_DATA), parsed);
+      const response = await fetch(`${API_BASE_URL}/data`);
+      if (response.ok) {
+        const parsed = await response.json();
+        if (Object.keys(parsed).length > 0) {
+          // Deep merge: saved overrides defaults
+          return this._deepMerge(structuredClone(DEFAULT_DATA), parsed);
+        }
       }
     } catch (e) {
-      console.warn('PortfolioData: Could not load from localStorage', e);
+      console.warn('PortfolioData: Could not load from API', e);
     }
     return structuredClone(DEFAULT_DATA);
   },
 
-  /** Save full data object to localStorage */
-  save(data) {
+  /** Save full data object to API */
+  async save(data) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      return true;
+      const response = await fetch(`${API_BASE_URL}/data`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+      return response.ok;
     } catch (e) {
       console.error('PortfolioData: Could not save', e);
       return false;
@@ -244,21 +253,21 @@ const PortfolioData = {
   },
 
   /** Reset to defaults */
-  reset() {
-    localStorage.removeItem(STORAGE_KEY);
+  async reset() {
+    return this.save({});
   },
 
   /** Export data as JSON string */
-  exportJSON() {
-    return JSON.stringify(this.load(), null, 2);
+  async exportJSON() {
+    const data = await this.load();
+    return JSON.stringify(data, null, 2);
   },
 
   /** Import data from JSON string */
-  importJSON(jsonStr) {
+  async importJSON(jsonStr) {
     try {
       const data = JSON.parse(jsonStr);
-      this.save(data);
-      return true;
+      return await this.save(data);
     } catch (e) {
       console.error('PortfolioData: Invalid JSON', e);
       return false;

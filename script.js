@@ -4,9 +4,8 @@
 
 'use strict';
 
-const data = PortfolioData.load();
+let data;
 
-// ===== DYNAMIC RENDER FUNCTIONS =====
 function renderAbout(data) {
   const intro = document.getElementById('aboutIntro');
   const bio1 = document.getElementById('aboutBio1');
@@ -179,7 +178,9 @@ function updateSocialLinks(data) {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  data = await PortfolioData.load();
+
   renderAbout(data);
   renderExperience(data);
   renderSkills(data);
@@ -191,6 +192,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initObservers();
   initTilt();
   initCursorHover();
+
+  // Initialize Typewriter since it needs data.roles
+  const roles = data.roles && data.roles.length ? data.roles : ['Software Developer'];
+  initTypeWriter(roles);
 });
 
 // ===== CUSTOM CURSOR =====
@@ -276,12 +281,12 @@ window.addEventListener('scroll', () => {
 
 
 // ===== TYPEWRITER =====
-const roles = data.roles && data.roles.length ? data.roles : ['Software Developer'];
 let roleIdx = 0, charIdx = 0, deleting = false;
 const typedEl = document.getElementById('typedText');
+let currentRoles = ['Software Developer'];
 
 function typeWriter() {
-  const word = roles[roleIdx];
+  const word = currentRoles[roleIdx];
   if (!deleting) {
     charIdx++;
     typedEl.textContent = word.slice(0, charIdx);
@@ -295,12 +300,16 @@ function typeWriter() {
     typedEl.textContent = word.slice(0, charIdx);
     if (charIdx === 0) {
       deleting = false;
-      roleIdx = (roleIdx + 1) % roles.length;
+      roleIdx = (roleIdx + 1) % currentRoles.length;
     }
   }
   setTimeout(typeWriter, deleting ? 55 : 100);
 }
-setTimeout(typeWriter, 1200);
+
+function initTypeWriter(rolesArray) {
+  currentRoles = rolesArray;
+  setTimeout(typeWriter, 1200);
+}
 
 
 // ===== PARTICLE CANVAS =====

@@ -62,8 +62,8 @@ function showToast(message, type = 'success') {
 // Data State
 let currentData = {};
 
-function initAdmin() {
-    currentData = PortfolioData.load();
+async function initAdmin() {
+    currentData = await PortfolioData.load();
     populateForms();
     updateDashboardStats();
 }
@@ -360,9 +360,9 @@ function gatherData() {
     return newData;
 }
 
-document.getElementById('btn-save').addEventListener('click', () => {
+document.getElementById('btn-save').addEventListener('click', async () => {
     const data = gatherData();
-    if (PortfolioData.save(data)) {
+    if (await PortfolioData.save(data)) {
         currentData = data;
         updateDashboardStats();
         showToast('Changes saved successfully!', 'success');
@@ -372,10 +372,10 @@ document.getElementById('btn-save').addEventListener('click', () => {
 });
 
 // 6. Reset Logic
-document.getElementById('btn-reset').addEventListener('click', () => {
+document.getElementById('btn-reset').addEventListener('click', async () => {
     if(confirm('Are you sure you want to reset all data to default values? This cannot be undone.')) {
-        PortfolioData.reset();
-        currentData = PortfolioData.load();
+        await PortfolioData.reset();
+        currentData = await PortfolioData.load();
         populateForms();
         updateDashboardStats();
         showToast('Data reset to defaults.', 'success');
@@ -383,8 +383,8 @@ document.getElementById('btn-reset').addEventListener('click', () => {
 });
 
 // 7. Export/Import
-document.getElementById('btn-export').addEventListener('click', () => {
-    const data = PortfolioData.exportJSON();
+document.getElementById('btn-export').addEventListener('click', async () => {
+    const data = await PortfolioData.exportJSON();
     const blob = new Blob([data], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -400,9 +400,9 @@ document.getElementById('import-file').addEventListener('change', (e) => {
     if(!file) return;
     
     const reader = new FileReader();
-    reader.onload = function(evt) {
-        if(PortfolioData.importJSON(evt.target.result)) {
-            currentData = PortfolioData.load();
+    reader.onload = async function(evt) {
+        if(await PortfolioData.importJSON(evt.target.result)) {
+            currentData = await PortfolioData.load();
             populateForms();
             updateDashboardStats();
             showToast('Data imported successfully!', 'success');
